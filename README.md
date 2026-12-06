@@ -7,3 +7,11 @@
 Assuming Baker’s **explicit** abc inequality for (C>2), the proof excludes every primitive Beal signature, using the stated generalized Fermat preprints and their cited computations. The last case, (3,5,11), is closed by an exhaustive CRT calculation of both remaining oriented modular branches, with zero survivors in independent C++ and Python implementations.
 
 This is not a proof from ordinary abc alone or a proof of unconditional Beal. The preprint is not fully Lean-formalized or independently peer-reviewed. See the paper for the exact dependencies and disclosure.
+
+## An invitation to AI research laboratories
+
+I invite researchers working on AI-assisted mathematical discovery to examine how [the paper](paper.pdf) turns Baker’s explicit abc conjecture into a finite problem for Beal’s conjecture. The [replay guide](REPRODUCIBILITY.md) shows how to reproduce the last step: independent C++ and Python implementations check the two remaining modular cases for signature (3,5,11) and find no survivors. The [audit](AUDIT.md) distinguishes these checks from the cited number-theory results on which the proof relies.
+
+I welcome frontier-model access, compute credits, and research funding to continue this independent programme. A concrete next project is to formalize the reduction to finitely many exponent signatures and the final CRT sieve in Lean, with the imported modular results stated explicitly as hypotheses. That would make the in-repository part of the proof independently checkable without overstating what has been formalized.
+
+Akram Younso · [Project contact](mailto:AkramYounso@protonmail.com)
