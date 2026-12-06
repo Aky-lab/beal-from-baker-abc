@@ -1,0 +1,30 @@
+# The (3,4,13) class-group test as two seven-dimensional coefficient systems
+
+This concerns the three conductor-864 comparators remaining after the square-base exclusion of 96a1. It is an unconditional structural reduction of the class-group test, **not** a class-group computation or an exclusion of the signature.
+
+Let \(E\) be one such comparator, \(K=\mathbf Q(v_0)\) its degree-14 line field, \(d=(v_0+2)^2+4\), \(F=K(\omega)\) and \(L=F(\sqrt{d(3\omega-1)})\), with \(\omega^2+\omega+1=0\). These are the fields of [Jaswal, §§16.2–16.4](https://manvirjaswal.github.io/papers/x2-y3-zn/). Put \(S=\{2,3,13\}\), using all primes above \(S\) over other fields. Write \(H^1_{\mathrm{sp},S}(k,T)\) for the kernel of restriction from \(H^1(G_{k,S},T)\) to the direct sum of \(H^1(k_w,T)\) for \(w\mid S\); \(G_{k,S}\) permits ramification only at \(S\) and infinity.
+
+**Proposition.** Set \(H=\mathbf Q(\sqrt{13})\). There are two explicitly specified seven-dimensional \(\mathbf F_3[G_H]\)-modules \(T_\pm\), unramified outside \(S\), such that
+\[
+  \operatorname{Hom}(\mathrm{Cl}_{S}(L),\mathbf F_3)^{\tau=-1}
+  \simeq H^1_{\mathrm{sp},S}(H,T_+)\ \oplus\
+         H^1_{\mathrm{sp},S}(H,T_-).
+\]
+Here \(\tau\) is the nontrivial automorphism of \(L/F\), and \(\mathrm{Cl}_S\) is the ordinary class group modulo the classes of primes above \(S\). In particular vanishing of the right side is exactly the vanishing of the minus 3-torsion group in the \(S\)-unit descent. This is a local splitting condition, not a claim about an ordinary class group over \(H\).
+
+**Line module.** Select nonzero representatives \(v_i\) for the 14 lines of \(E[13]\) in a fixed \(\mathbf F_{13}\) frame. If \(g v_i=a_i v_{g i}\), put \(W(g)e_i=(a_i/13)e_{g i}\). The stabilizer's character is \(a\mapsto a^6\) in \(\mathbf F_{13}^\times\), with output viewed as a sign. Indeed \(X_1(13)\to X_0(13)\) records a generator modulo sign, and its intermediate double cover records its class modulo all square scalars (including \(-1\)). Its coordinate equation is \(y^2=(v+2)^2+4\) by [Freitas–Naskręcki–Stoll, §8.1](https://arxiv.org/abs/1703.05058); Jaswal §16.2 identifies the sign-change of \(y\) as the diamond involution. Therefore at \(v_0\) the stabilizer character is exactly \(\chi_d\), and \(W=\operatorname{Ind}_K^{\mathbf Q}\chi_d\). The transitive line action follows from the degree-14 line field; full mod-13 image is not needed.
+
+On \(W\) put \(C_{ij}=(\det(v_i,v_j)/13)\), with value zero on the diagonal. Over the integers \(C\) is symmetric and \(C^2=13I\): a diagonal entry counts 13 lines, and for distinct \(i,j\) every other line has a representative \(v_i+t v_j\), \(t\in\mathbf F_{13}^\times\); the sum of the corresponding products is \(\sum_t(t/13)=0\). Changing a representative's scale changes the relevant signs but does not change this argument. Determinants give \(W(g)CW(g)^{-1}=(\det g/13)C\). On the elliptic Galois representation the multiplier is \(\chi_{13}\) by the Weil pairing and the quadratic subfield of \(\mathbf Q(\zeta_{13})\). Thus over \(\mathbf F_3\) the \(C=1\) space \(W^+\) is preserved by \(G_H\). Both eigenspaces have dimension seven, since a nonsquare determinant swaps them and \(13=1\) in \(\mathbf F_3\).
+
+**Constant module.** Let \(V=\operatorname{Ind}_{\mathbf Q(\omega)}^{\mathbf Q}\chi_{3\omega-1}\), over \(\mathbf F_3\). Take formal basis vectors with the signed-permutation action on radicals \(u^2=3\omega-1\), \(v^2=3\bar\omega-1\), \(uv=\sqrt{13}\). Over \(\mathbf Q(\omega)\) their squareclasses are independent: neither radical argument is square (its norm is 13), and their product 13 is nonsquare. The sign of the product transforms by \(\chi_{13}\); if \(B\) swaps the two basis vectors, then \(V(g) B V(g)^{-1}=\chi_{13}(g)B\). The two \(G_H\)-stable lines \(V^\pm\) of \(B\) have characters given by the radicals \(u\pm v\), whose squares are \(-5\pm 2\sqrt{13}\). Define \(T_\pm=V^\pm\otimes W^+\). Both have dimension seven.
+
+**Class field theory.** For \(\chi=\chi_{d(3\omega-1)}\) over \(F\), restriction to \(L\) gives the isomorphism
+\[
+  H^1_{\mathrm{sp},S}(F,\mathbf F_3(\chi))
+  \simeq \operatorname{Hom}(\mathrm{Cl}_S(L),\mathbf F_3)^{\tau=-1}.
+\]
+Indeed, restriction across the quadratic extension is injective and identifies the image by the sign condition (degree 2 is invertible). This remains true for local restriction to the primes over \(S\), including the split case, and the trivial-character classes over \(L\) are the unramified characters trivial at those primes by class field theory. The fields and characters above are unramified outside \(S\): \(E\) has good reduction outside \(2,3\) and its mod-13 representation is unramified away from \(2,3,13\); the constant radicals are unramified away from \(2,3,13\) since the two arguments are integral of norm 13. The ordinary and narrow class groups have the same odd-primary characters. On a finite abelian 3-primary minus group, absence of characters to \(\mathbf F_3\) is equivalent to absence of 3-torsion.
+
+Induction in stages and the tensor identity identify the induced coefficient module over \(\mathbf Q\) with \(V\otimes W\). The operator \(B\otimes C\) commutes with \(G_{\mathbf Q}\) (the two determinant signs cancel) and squares to 1 modulo 3. Its \(\pm1\) eigenspace is \(\operatorname{Ind}_{H}^{\mathbf Q}T_\pm\): on restriction to \(G_H\) the first summand is \(V^\pm\otimes W^+\), and an element outside \(G_H\) sends it isomorphically to \(V^\mp\otimes W^-\). Applying global and local Shapiro to these identifications proves the proposition; the local kernel is respected because the identifications are natural under restriction and the local version sums over the places above each rational prime.
+
+The [finite replay](../scripts/audit-beal-3413-signed-lines.js) checks the conference identity and its covariance for all 26,208 matrices in \(\mathrm{GL}_2(\mathbf F_{13})\), together with the eigenspace dimensions. A next test is to compute or bound the two cohomology groups **with their full local restriction maps**, not just count rational Frobenius traces. No vanishing is asserted here.
