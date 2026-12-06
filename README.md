@@ -15,3 +15,7 @@ I invite researchers working on AI-assisted mathematical discovery to examine ho
 I welcome frontier-model access, compute credits, and research funding to continue this independent programme. A concrete next project is to formalize the reduction to finitely many exponent signatures and the final CRT sieve in Lean, with the imported modular results stated explicitly as hypotheses. That would make the in-repository part of the proof independently checkable without overstating what has been formalized.
 
 Akram Younso · [Project contact](mailto:AkramYounso@protonmail.com)
+
+## License
+
+The original manuscript and supplementary materials in this repository are licensed under [Creative Commons Attribution–ShareAlike 4.0 International (CC BY-SA 4.0)](LICENSE). Third-party works and datasets remain under their respective licenses; links to them do not relicense them.
