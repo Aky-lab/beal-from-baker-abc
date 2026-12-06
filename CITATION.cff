@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you cite this preprint, please use the following metadata."
+title: "Beal's conjecture follows from Baker's explicit abc conjecture"
+authors:
+  - given-names: Akram
+    family-names: Younso
+type: article
+repository-code: "https://github.com/Aky-lab/beal-from-baker-abc"

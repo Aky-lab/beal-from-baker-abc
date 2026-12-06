@@ -1,6 +1,6 @@
 ---
 title: "Beal's conjecture follows from Baker's explicit abc conjecture"
-author: "Aky-lab"
+author: "Akram Younso"
 date: "6 December 2026"
 geometry: margin=1.05in
 fontsize: 11pt
@@ -76,6 +76,6 @@ The [replay guide](REPRODUCIBILITY.md) gives executable commands and the oriente
 2. M. Jaswal, *New exponents for the generalized Fermat equation \(x^2+y^3=z^n\)*, [Zenodo 23088578](https://doi.org/10.5281/zenodo.23088578); [programs and data](https://doi.org/10.5281/zenodo.23088537).
 3. P. Chocian, *The primitive generalized Fermat equation \(x^3+y^5=z^7\)*, [arXiv:2609.26996](https://arxiv.org/abs/2609.26996).
 4. M. Jaswal, *The generalized Fermat equation \(X^5+Y^3=Z^7\)*, [Zenodo 22949748](https://doi.org/10.5281/zenodo.22949748).
-5. N. Freitas, B. Naskrecki and M. Stoll, *The generalized Fermat equation with exponents \(2,3,n\)*, [arXiv:1703.05058](https://arxiv.org/abs/1703.05058).
+5. N. Freitas, B. Naskręcki and M. Stoll, *The generalized Fermat equation with exponents \(2,3,n\)*, [arXiv:1703.05058](https://arxiv.org/abs/1703.05058).
 6. A. Pacetti and L. Villagra Torcomian, *On the generalized Fermat equation of signature \((5,p,3)\)*, [arXiv:2512.17845v1](https://arxiv.org/abs/2512.17845v1), especially Theorem 7.8.
 7. M. Jaswal, *Real multiplication and the generalized Fermat equation \(x^5+y^3=z^p\)*, [Zenodo 23149237](https://doi.org/10.5281/zenodo.23149237).

@@ -28,7 +28,7 @@ Expected terminal ledgers (eligible Z, CRT classes, signed lifts, survivors):
  9/8:    24,   75000,        5, 0
 ~~~
 
-The C++ and Python implementations independently enumerate the same finite box. The earlier exact-conductor modular reduction has its own instructions in [the exact-level note](research/signature-3511-cm-split-exclusion.md), the [even-output note](research/signature-3511-evenz-hecke.md) and the [twisted-level note](research/signature-3511-output-coprime30.md). Those replays also need the named third-party data archive and packages. Some references in the extended proof notes describe earlier exploratory alternatives not needed for the final search.
+The C++ and Python implementations independently enumerate the same finite box. The earlier exact-conductor modular reduction has its own instructions in [the exact-level note](research/signature-3511-cm-split-exclusion.md), the [even-output note](research/signature-3511-evenz-hecke.md) and the [twisted-level note](research/signature-3511-output-coprime30.md). Those replays also need the named third-party data archive and packages. Download the V4 ZIP from [Chocian’s pinned companion release](https://github.com/bbpcho/primitive-357/releases/tag/replay-companion-2026-09-23.1). Some references in the extended proof notes describe earlier exploratory alternatives not needed for the final search.
 
 ## Square specialization at 13
 
