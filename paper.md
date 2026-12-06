@@ -68,6 +68,8 @@ The independent Python enumeration and C++ enumeration agree, including counts b
 
 # Reproducibility and disclosure
 
+Project direction and correspondence: **Akram Younso**. Corresponding-author email: [AkramYounso@protonmail.com](mailto:AkramYounso@protonmail.com).
+
 The [replay guide](REPRODUCIBILITY.md) gives executable commands and the oriented transcript digest. The proof cites, rather than independently reconstructs, some finite arithmetic in the source preprints, particularly the \(S\)-unit and local-disc computations at 13. The full chain is not currently kernel-formalized or independently peer-reviewed. OpenAI's Dot was used for research assistance, writing, programming and computational checks. This version is a research preprint, not a claim that Beal follows from ordinary abc or that the conjecture has been proved unconditionally.
 
 # References

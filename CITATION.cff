@@ -4,5 +4,13 @@ title: "Beal's conjecture follows from Baker's explicit abc conjecture"
 authors:
   - given-names: Akram
     family-names: Younso
-type: article
 repository-code: "https://github.com/Aky-lab/beal-from-baker-abc"
+preferred-citation:
+  type: article
+  title: "Beal's conjecture follows from Baker's explicit abc conjecture"
+  authors:
+    - given-names: Akram
+      family-names: Younso
+  year: 2026
+  url: "https://github.com/Aky-lab/beal-from-baker-abc"
+  notes: "Computer-assisted preprint"

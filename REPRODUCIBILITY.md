@@ -8,6 +8,7 @@ Run from the root of this repository, with Python 3.11 or newer, a C++17 compile
 node research/check-beal-baker-two-cubes.mjs
 node research/check-beal-baker-normalized-gate.mjs
 node research/check-beal-baker-quintic-heights.mjs
+python3 research/check-beal-3511-height-independent.py
 c++ -O3 -std=c++17 research/check-beal-3511-ghost-residues.cpp -o /tmp/beal-3511-points
 /tmp/beal-3511-points 721 > ghost-residues.txt
 gp -fq research/check-beal-3511-ghost-residue-orient.gp > oriented.txt
