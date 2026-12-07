@@ -9,6 +9,8 @@
 \usepackage{amsmath,amssymb}
 \usepackage{iftex}
 \ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
   \usepackage[utf8]{inputenc}
   \usepackage{textcomp} % provide euro and other symbols
 \else % if luatex or xetex
@@ -69,7 +71,7 @@
 
 \title{Beal's conjecture follows from Baker's explicit abc conjecture}
 \author{Akram Younso}
-\date{6 December 2026}
+\date{7 December 2026 (revised)}
 
 \begin{document}
 \maketitle
@@ -81,6 +83,7 @@ preprints and their stated finite computations. The last signature is
 restrictions reduce it to two finite congruence problems, both exhausted
 with zero survivors in two implementations. The proof does not assume
 GRH. Ordinary abc alone and unconditional Beal are not asserted.
+ We also prove an independent implication from the single numerical inequality \(C\le 1024\operatorname{rad}(ABC)^{5/4}\), using classical classifications and two exact exhaustive replays.
 \end{abstract}
 
 \section{Statement and proof
@@ -270,14 +273,27 @@ CRT and filter order. This is a joint exhaustive calculation, not a
 claim that either modular branch fails at an individual completion.
 Together with the preceding cases it proves the stated implication.
 
-\section{Reproducibility and
-disclosure}\label{reproducibility-and-disclosure}
+\section{An alternative using one numerical abc constant}\label{one-abc-constant}
+
+\textbf{Theorem.} Suppose every positive coprime sum \(U+V=X\) satisfies \(X\leq 1024\,\operatorname{rad}(UVX)^{5/4}\). Then Beal's conjecture holds. It is enough to assume the bound on triples in which all three terms are nontrivial powers with exponents at least three. This is a separate numerical hypothesis, not a consequence of ordinary abc with an unspecified constant and not a claimed consequence of Baker's inequality.
+
+\textit{Proof.} Sort the normalized exponents as \(a\le b\le c\), and write \(S=1/a+1/b+1/c\). As above the bases are at least two. Thus \(2^c\le X\) and \(\operatorname{rad}(UVX)\le X^S\). If the two smaller exponents are both three and \(c\ge11\), the hypothesis gives \(c/6-5/4\le10\), so \(c\le67\). All these two-cube signatures, including smaller exponents, are excluded by the signed classification summarized in Bennett--Bruni--Freitas [8, Theorem 1.1].
+
+In all other cases \(1/a+1/b\le7/12\). If \(c\ge43\), the same inequality gives \(13c/48-5/4\le10\), a contradiction. Thus \(c\le41\). The classical signed fourth-power and two equal power results [9,10], and the classifications in [11,12], exclude \((3,4,4)\), \((4,4,c)\), \((3,5,5)\), \((3,4,5)\), and \((3,4,7)\). Their exact scope and treatment of signs are recorded in the accompanying proof.
+
+Every remaining row has \(d=4abc-5(ab+ac+bc)>0\), giving the explicit bound
+\[
+                       X\le 2^{\lceil40abc/d\rceil}.
+\]
+Enumerate all bases \(y,z\ge2\) of the \(b,c\) terms within that inclusive height bound. A primitive solution requires \(\gcd(y,z)=1\) and one of \(y^b+z^c\) and \(\lvert y^b-z^c\rvert\) to be an \(a\)-th power of a base at least two. This tests all orientations. On 85 nonempty exponent rows both implementations exhaust \(12{,}552{,}511\) base pairs and find zero primitive hits. The BigInt implementation uses only exact power residues for filtering; the independent C++17 implementation uses no modular filters. The \href{https://github.com/Aky-lab/beal-from-baker-abc/releases/tag/v1.1.0}{versioned supplement} gives the full proof, source code and exact replay instructions. \(\square\)
+
+\section{Reproducibility and disclosure}\label{reproducibility-and-disclosure}
 
 Project direction and correspondence: \textbf{Akram Younso}.
 Corresponding-author email:
 \href{mailto:AkramYounso@protonmail.com}{\nolinkurl{AkramYounso@protonmail.com}}.
 
-The \href{REPRODUCIBILITY.md}{replay guide} gives executable commands
+The \href{https://github.com/Aky-lab/beal-from-baker-abc/releases/tag/v1.1.0}{immutable release} contains the detailed proofs and computational supplements. The \href{https://github.com/Aky-lab/beal-from-baker-abc/blob/v1.1.0/REPRODUCIBILITY.md}{replay guide} gives executable commands
 and the oriented transcript digest. The proof cites, rather than
 independently reconstructs, some finite arithmetic in the source
 preprints, particularly the \(S\)-unit and local-disc computations at
@@ -321,6 +337,12 @@ conjecture has been proved unconditionally.
   M. Jaswal, \emph{Real multiplication and the generalized Fermat
   equation \(x^5+y^3=z^p\)},
   \href{https://doi.org/10.5281/zenodo.23149237}{Zenodo 23149237}.
+\item M. Bennett, C. Bruni and N. Freitas,
+  \href{https://personal.math.ubc.ca/~bennett/BeBrFr-final.pdf}{Sums of two cubes as twisted perfect powers, revisited}, Theorem 1.1.
+\item O. Kihel and C. Levesque, \href{https://doi.org/10.4153/CMB-2002-028-1}{On a few diophantine equations related to Fermat's Last Theorem}, Theorems 1.6 and 2.1.
+\item M. Bennett, J. Ellenberg and N. Ng, \href{https://www.cs.uleth.ca/~nathanng/RESEARCH/BeElNgdraftFINAL.pdf}{The Diophantine equation \(A^4+2^\delta B^2=C^n\)}, Theorem 1.
+\item S. Siksek and M. Stoll, \href{https://arxiv.org/abs/1103.1979}{Partial descent on hyperelliptic curves and the generalized Fermat equation \(x^3+y^4+z^5=0\)}.
+\item B. Poonen, E. Schaefer and M. Stoll, \href{https://arxiv.org/abs/math/0508174}{Twists of \(X(7)\) and primitive solutions to \(x^2+y^3=z^7\)}, Theorem 1.1.
 \end{enumerate}
 
 \end{document}

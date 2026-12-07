@@ -40,6 +40,18 @@ python3 scripts/audit-beal-3413-unit-image.py generalized-fermat-2-3-n-data.zip
 
 This audits the published logs and final rational valuation, not a reconstruction of omitted compact S-unit dumps or every local-disc computation. The mathematical role of those inputs is specified in [§6.229](proof/detailed-proof.md#6229-cubic-reciprocity-bypasses-the-class-groups-for-the-square-specialization-at-13).
 
+## One numerical abc constant
+
+From the repository root:
+
+~~~sh
+node research/check-beal-one-abc-constant.mjs
+c++ -O3 -std=c++17 research/check-beal-one-abc-constant-direct.cpp -o /tmp/beal-one-abc
+/tmp/beal-one-abc
+~~~
+
+The direct replay prints `85 12552511 30 0` (nonempty rows, pairs, imprimitive hits, primitive hits). The other replay checks 58,222 exact roots after residue filtering. See [the full proof](proof/one-abc-constant.md).
+
 ## Build the paper
 
 The editable manuscript is **paper.md**. **paper.tex** is a standalone TeX version. With a standard TeX Live installation, run pdflatex twice on paper.tex. 

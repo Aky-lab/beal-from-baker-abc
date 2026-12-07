@@ -1,12 +1,12 @@
 ---
 title: "Beal's conjecture follows from Baker's explicit abc conjecture"
 author: "Akram Younso"
-date: "6 December 2026"
+date: "7 December 2026 (revised)"
 geometry: margin=1.05in
 fontsize: 11pt
 colorlinks: true
 abstract: |
-  We give a computer-assisted implication from Baker's explicit abc conjecture to Beal's conjecture, using the cited generalized Fermat preprints and their stated finite computations. The last signature is (3,5,11). The Baker height bound and oriented residual trace restrictions reduce it to two finite congruence problems, both exhausted with zero survivors in two implementations. The proof does not assume GRH. Ordinary abc alone and unconditional Beal are not asserted.
+  We give a computer-assisted implication from Baker's explicit abc conjecture to Beal's conjecture, using the cited generalized Fermat preprints and their stated finite computations. The last signature is (3,5,11). The Baker height bound and oriented residual trace restrictions reduce it to two finite congruence problems, both exhausted with zero survivors in two implementations. The proof does not assume GRH. Ordinary abc alone and unconditional Beal are not asserted. A separate theorem uses the single numerical inequality c ≤ 1024 · rad(abc)^(5/4) and two independent exact replays.
 ---
 
 # Statement and proof dependencies
@@ -65,6 +65,14 @@ At every listed prime \(Z\) is a unit. The table follows by solving for \(X^5,Y^
 | \(9/8\) | 24 | 75,000 | 5 | 0 |
 
 The independent Python enumeration and C++ enumeration agree, including counts before the final filters. The Python program derives the prime lists from all 60 oriented trace rows and uses a two-prime CRT on \(Z\) first. The C++ program scans consecutive \(Z\) and was rerun in reverse CRT and filter order. This is a joint exhaustive calculation, not a claim that either modular branch fails at an individual completion. Together with the preceding cases it proves the stated implication.
+
+# An alternative using one numerical abc constant
+
+**Theorem.** Suppose every positive coprime sum \(U+V=X\) satisfies \(X\le 1024\operatorname{rad}(UVX)^{5/4}\). Then Beal's conjecture holds. It suffices to assume the bound on triples of three nontrivial powers with exponents at least three.
+
+Sort the normalized exponents as \(a\le b\le c\) and put \(S=1/a+1/b+1/c\). The inequalities \(2^c\le X\) and \(\operatorname{rad}(UVX)\le X^S\) bound the two-cube branch by \(c\le67\) and the other branch by \(c\le41\). The signed classical exclusions in the [complete proof](proof/one-abc-constant.md) then leave only rows with \(d=4abc-5(ab+ac+bc)>0\). For each row \(X\le 2^{\lceil40abc/d\rceil}\). The two replays search both the sum and the absolute difference of the \(b\)-th and \(c\)-th powers against exact \(a\)-th powers, requiring coprimality. On 85 nonempty exponent rows, both exhaust exactly 12,552,511 base pairs with zero primitive hits. The C++ replay uses no modular filters.
+
+This is a separate numerical hypothesis, not a consequence of ordinary abc with an unspecified constant, or a claimed consequence of Baker's inequality. See the [complete proof and classical references](proof/one-abc-constant.md) and [replay guide](REPRODUCIBILITY.md).
 
 # Reproducibility and disclosure
 

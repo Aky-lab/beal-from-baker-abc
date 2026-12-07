@@ -14,3 +14,7 @@ The result is a computer-assisted preprint conditional on Baker’s explicit abc
 | Other literature inputs | The signed scope and hypotheses of the relevant preprint classifications are identified in the paper. Their complete proofs and computations are not independently rebuilt here. |
 
 The full proof has not been Lean-formalized or independently peer-reviewed. The result is not stated for ordinary abc alone or unconditionally.
+
+## Revision 1.1.0: independent one-constant route
+
+Both implementations were rerun: 85 nonempty exponent rows and 12,552,511 base pairs, with zero primitive hits. The C++ replay uses no residue prefilter. The cited classical classifications remain external mathematical inputs; the full revision is not Lean-formalized or independently peer-reviewed. The rebuilt PDF contains the separate theorem and embeds its fonts.
