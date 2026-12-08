@@ -1,6 +1,6 @@
 # Beal’s conjecture follows from Baker’s explicit abc conjecture
 
-**Akram Younso · Computer-assisted preprint · 7 December 2026 (revised)**
+**Akram Younso · Computer-assisted preprint · 8 December 2026 (corrected)**
 
 [Read the PDF](paper.pdf) · [Manuscript source](paper.md) · [Detailed proofs](proof/detailed-proof.md) · [Reproduce the results](REPRODUCIBILITY.md) · [Audit status](AUDIT.md)
 

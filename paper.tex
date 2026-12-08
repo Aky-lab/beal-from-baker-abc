@@ -291,7 +291,7 @@ Every remaining row has \(d=4abc-5(ab+ac+bc)>0\), giving the explicit bound
 \[
                        X\le 2^{\lceil40abc/d\rceil}.
 \]
-Enumerate all bases \(y,z\ge2\) of the \(b,c\) terms within that inclusive height bound. A primitive solution requires \(\gcd(y,z)=1\) and one of \(y^b+z^c\) and \(\lvert y^b-z^c\rvert\) to be an \(a\)-th power of a base at least two. This tests all orientations. On 85 nonempty exponent rows both implementations exhaust \(12{,}552{,}511\) base pairs and find zero primitive hits. The BigInt implementation uses only exact power residues for filtering; the independent C++17 implementation uses no modular filters. The \href{https://github.com/Aky-lab/beal-from-baker-abc/releases/tag/v1.1.0}{versioned supplement} gives the full proof, source code and exact replay instructions. \(\square\)
+Enumerate all bases \(y,z\ge2\) of the \(b,c\) terms within that inclusive height bound. A primitive solution requires \(\gcd(y,z)=1\) and one of \(y^b+z^c\) and \(\lvert y^b-z^c\rvert\) to be an \(a\)-th power of a base at least two. This tests all orientations. On 85 nonempty exponent rows both implementations exhaust \(12{,}552{,}511\) base pairs and find zero primitive hits. The BigInt implementation uses only exact power residues for filtering; the independent C++17 implementation uses no modular filters. The \href{https://github.com/Aky-lab/beal-from-baker-abc/blob/main/proof/one-abc-constant.md}{repository supplement} gives the full proof and exact replay instructions; the archived v1.1.0 computations are unchanged. \(\square\)
 
 \section{Reproducibility and disclosure}\label{reproducibility-and-disclosure}
 

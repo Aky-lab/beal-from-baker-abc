@@ -1,7 +1,7 @@
 ---
 title: "Beal's conjecture follows from Baker's explicit abc conjecture"
 author: "Akram Younso"
-date: "7 December 2026 (revised)"
+date: "8 December 2026 (corrected)"
 geometry: margin=1.05in
 fontsize: 11pt
 colorlinks: true
