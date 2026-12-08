@@ -18,3 +18,5 @@ The full proof has not been Lean-formalized or independently peer-reviewed. The 
 ## Revision 1.1.0: independent one-constant route
 
 Both implementations were rerun: 85 nonempty exponent rows and 12,552,511 base pairs, with zero primitive hits. The C++ replay uses no residue prefilter. The cited classical classifications remain external mathematical inputs; the full revision is not Lean-formalized or independently peer-reviewed. The rebuilt PDF contains the separate theorem and embeds its fonts.
+
+The all-sums 1024 premise in v1.1.0 is false. The [correction](ERRATUM.md) states the necessary cubefull scope and gives the published example. Neither finite replay uses a bound on sums outside that scope, and the original Baker proof does not use this premise.

@@ -1,12 +1,12 @@
 ---
 title: "Beal's conjecture follows from Baker's explicit abc conjecture"
 author: "Akram Younso"
-date: "7 December 2026 (revised)"
+date: "8 December 2026 (corrected)"
 geometry: margin=1.05in
 fontsize: 11pt
 colorlinks: true
 abstract: |
-  We give a computer-assisted implication from Baker's explicit abc conjecture to Beal's conjecture, using the cited generalized Fermat preprints and their stated finite computations. The last signature is (3,5,11). The Baker height bound and oriented residual trace restrictions reduce it to two finite congruence problems, both exhausted with zero survivors in two implementations. The proof does not assume GRH. Ordinary abc alone and unconditional Beal are not asserted. A separate theorem uses the single numerical inequality c ≤ 1024 · rad(abc)^(5/4) and two independent exact replays.
+  We give a computer-assisted implication from Baker's explicit abc conjecture to Beal's conjecture, using the cited generalized Fermat preprints and their stated finite computations. The last signature is (3,5,11). The Baker height bound and oriented residual trace restrictions reduce it to two finite congruence problems, both exhausted with zero survivors in two implementations. The proof does not assume GRH. Ordinary abc alone and unconditional Beal are not asserted. A separate theorem uses the numerical inequality c ≤ 1024 · rad(abc)^(5/4) on coprime sums of three cubefull integers, with two independent exact replays. The same inequality on all coprime sums is known false and is not assumed.
 ---
 
 # Statement and proof dependencies
@@ -68,7 +68,9 @@ The independent Python enumeration and C++ enumeration agree, including counts b
 
 # An alternative using one numerical abc constant
 
-**Theorem.** Suppose every positive coprime sum \(U+V=X\) satisfies \(X\le 1024\operatorname{rad}(UVX)^{5/4}\). Then Beal's conjecture holds. It suffices to assume the bound on triples of three nontrivial powers with exponents at least three.
+**Theorem.** Suppose \(X\le1024\operatorname{rad}(UVX)^{5/4}\) for each positive pairwise coprime sum \(U+V=X\) in which all three terms are cubefull: every prime dividing a term has valuation at least three. Then Beal's conjecture holds.
+
+The bound on all coprime sums is false. Browkin's published table ([p. 104, entry 3](https://doi.org/10.7169/facm/1229696557)) records \(19\cdot1307+7\cdot29^2\cdot31^8=2^8\cdot3^{22}\cdot5^4\), for which \(X^4>1024^4\operatorname{rad}(UVX)^5\). The first term is squarefree, so the example does not address the cubefull hypothesis. That restricted bound is not asserted to follow from ordinary abc or from Baker's inequality. This correction does not change the original Baker-to-Beal argument.
 
 Sort the normalized exponents as \(a\le b\le c\) and put \(S=1/a+1/b+1/c\). The inequalities \(2^c\le X\) and \(\operatorname{rad}(UVX)\le X^S\) bound the two-cube branch by \(c\le67\) and the other branch by \(c\le41\). The signed classical exclusions in the [complete proof](proof/one-abc-constant.md) then leave only rows with \(d=4abc-5(ab+ac+bc)>0\). For each row \(X\le 2^{\lceil40abc/d\rceil}\). The two replays search both the sum and the absolute difference of the \(b\)-th and \(c\)-th powers against exact \(a\)-th powers, requiring coprimality. On 85 nonempty exponent rows, both exhaust exactly 12,552,511 base pairs with zero primitive hits. The C++ replay uses no modular filters.
 
