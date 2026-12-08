@@ -4,7 +4,7 @@ The independent numerical result in this revision was stated with a hypothesis o
 \[
   19\cdot1307+7\cdot29^2\cdot31^8=2^8\cdot3^{22}\cdot5^4.
 \]
-Here \(X=5020969537440000\) and \(R=4688222070\), and exact integer comparison gives \(X^4>1024^4R^5\) (indeed \(X^4>2048^4R^5\)). This is not a Beal counterexample.
+Here \(X=5020969537440000\) and \(R=4688222070\), and exact integer comparison gives \(X^4>1024^4R^5\) (indeed \(X^4>2048^4R^5\)). This is not a Beal counterexample. The [exact replay](research/check-unrestricted-abc-counterexample.mjs) verifies primality of the displayed factors, coprimality, the sum, the radical, and the inequality using integer arithmetic.
 
 **Corrected conditional theorem.** Suppose \(X\le1024\,\operatorname{rad}(UVX)^{5/4}\) for every positive pairwise coprime sum \(U+V=X\) in which \(U,V,X\) are all cubefull, meaning that every prime dividing a term has valuation at least three. Then Beal's conjecture holds.
 
