@@ -4,7 +4,7 @@
 
 [Read the PDF](paper.pdf) · [Manuscript source](paper.md) · [Detailed proofs](proof/detailed-proof.md) · [Reproduce the results](REPRODUCIBILITY.md) · [Audit status](AUDIT.md)
 
-**New, 8 December 2026:** [Beal follows from the numerical bound \(c\le3300\operatorname{rad}(abc)^{4/3}\)](numerical-envelope/README.md). This is a separate conditional result with complete exact-search replays; it does not prove the numerical assumption.
+**Numerical-envelope revision, 8 December 2026:** [PDF, TeX, and exact replay](https://github.com/Aky-lab/beal-from-baker-abc/releases/tag/numerical-envelope-piecewise-v1.0.0). Beal follows from the separate pointwise hypothesis \(c\le\max(3300R^{27/20},8750R^{4/3})\), where \(R=\operatorname{rad}(abc)\). The numerical premise is not proved.
 
 Assuming Baker’s **explicit** abc inequality for (C>2), the proof excludes every primitive Beal signature, using the stated generalized Fermat preprints and their cited computations. The last case, (3,5,11), is closed by an exhaustive CRT calculation of both remaining oriented modular branches, with zero survivors in independent C++ and Python implementations.
 
