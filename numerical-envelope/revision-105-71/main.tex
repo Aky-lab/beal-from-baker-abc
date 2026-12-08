@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+\else
+  \usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setmathfont{DejaVu Math TeX Gyre}
+\fi
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\rad}{\operatorname{rad}}
+\title{A piecewise numerical \(abc\) bound implying Beal's conjecture}
+\author{Akram Younso}
+\date{8 December 2026 (revised)}
+\begin{document}
+\maketitle
+\paragraph{Abstract.}
+We add \(D R^{105/71}\), with
+\(D=(12^{36}/(7^{21}5^{15}))^{1/71}\), to the two previously verified
+lower bounds on positive primitive power sums. The new term needs no
+further census. Consequently the opposite pointwise inequality on
+positive coprime \(abc\) triples implies Beal's conjecture.
+A separate corollary, using R\'o\.za\'nski's census and other cited inputs,
+gives the stronger sufficient hypothesis \(c\le13418R^{3/2}\).
+Neither numerical \(abc\) premise is proved.
+
+\begin{theorem}
+If \(a+b=c\) is a positive, pairwise coprime triple and each term is a
+power of a base at least two with exponent at least three, then
+\[
+ c>\max\{3300R^{27/20},8750R^{4/3},D R^{105/71}\}.
+\]
+Here \(R=\rad(abc)\) and \(D=(12^{36}/(7^{21}5^{15}))^{1/71}\).
+\end{theorem}
+The corresponding implication for Beal follows because two consecutive
+nontrivial perfect powers can only be \(8\) and \(9\), by
+Catalan--Mih\u{a}ilescu \cite{Mihailescu}, and \(9\) is not a power with
+exponent at least three. Two unit inputs cannot have the required sum.
+
+\section{The original \(27/20\) branch}
+\paragraph{Classical inputs.}
+The numerical envelope method and the conservative classical input list
+are those used by Yao \cite[Sections~1--2]{Yao}; compare the earlier
+numerical implication \cite{Younso}. We do not use Yao's main theorem or
+computations. Reduce exponents to \(4\) or an odd prime dividing them and
+sort them as \(i\le j\le k\). Fermat's Last Theorem handles diagonal
+signatures. The signed two-cube theorem of Chen and Siksek
+\cite[Theorem~2]{CS} handles \((3,3,k)\) with \(3\le k\le 10^9\).
+We also remove \((3,4,4)\), using Cohen's signed classification
+\cite[Proposition~14.6.6]{Cohen}; \((3,4,5)\) by Siksek and Stoll
+\cite{SS}; and \((3,4,7)\) by Poonen, Schaefer and Stoll
+\cite{PSS}, whose nonzero square-term bases \(3,71,2213459,15312283,21063928\)
+are not squares. For \((3,5,5)\), modularity
+\cite{BCDT} discharges the Shimura--Taniyama hypothesis in Poonen's
+theorem \cite{Poonen}. We use Bruin \cite[Theorems~1.1--1.2]{Bruin}
+for \((4,4,5)\): in his signed \((2,4,5)\) lists the only relevant
+nonzero square-term bases in absolute value are \(7,122\), neither a square.
+The cited odd powers absorb the sign changes needed in the indicated
+classifications.
+
+\paragraph{Uniform cutoffs.}
+Put \(M=c\) and \(R=\rad(abc)\). The preceding classifications give
+\(1/i+1/j+1/k\le 71/105\): for \((3,3,k)\) the possible violation
+requires \(k<105\), and otherwise it can only come from the already
+excluded rows with the two smallest exponents \((3,4),(3,5),(4,4)\).
+Since \(R<M^{1/i+1/j+1/k}\), the contrary hypothesis implies
+\(M^{61/700}<3300\). Using \(3300^{25}<10^{88}\) gives \(M<10^{41}\),
+hence \(k\le136\). Now all remaining two-cube signatures fall within the
+published exclusion. There are \(5916\) sorted signatures after the
+exclusions.
+
+If \(u,v\) are the two input exponents, the factor
+\((a/M)^{1/u}(b/M)^{1/v}\) in the upper bound on \(R/M^{1/i+1/j+1/k}\)
+is at most
+\(\bigl(v/(u+v)\bigr)^{1/u}\bigl(u/(u+v)\bigr)^{1/v}\).
+This maximum is increasing in each exponent (pointwise monotonicity
+before taking the maximum), so the upper bound with \((u,v)=(j,k)\)
+works for each orientation. For \(L=\operatorname{lcm}(i,j,k)\),
+the contrary hypothesis now implies
+\[
+ M^{20L-27(L/i+L/j+L/k)}
+ \leq \frac{3300^{20L} k^{27L/j}j^{27L/k}}
+             {(j+k)^{27L/j+27L/k}}.
+\]
+We take the exact integer root after flooring the right-hand side.
+The \(110\) nonempty boxes contain \(28\,650\,306\,911\,496\) base pairs
+before sieving.
+
+\paragraph{Exact terminal.}
+For each row of cutoff \(B\), enumerate \(2\le y\le\lfloor B^{1/j}\rfloor\)
+and \(2\le z\le\lfloor B^{1/k}\rfloor\). For \(j=k\) retain only \(y<z\).
+Test the sum (when it is at most \(B\)) and absolute difference of
+\(y^j,z^k\) for being an exact \(i\)-th power of a base at least two.
+The signed difference covers the other two orientations. A hit is
+primitive exactly when \(\gcd(y,z)=1\). Complete power-residue and
+coprimality tables are necessary filters only. Two compiled builds
+with different residue wheels and exact-root procedures each
+completed eight disjoint shards and found zero primitive hits in all
+\(110\) rows. They share the CRT code. A separate integer-only manifest audit checks
+all included cutoffs and omitted signatures using power inequalities,
+without extracting roots. The
+\href{https://github.com/Aky-lab/beal-from-baker-abc/releases/tag/numerical-envelope-27-20-v1.0.0}{versioned
+companion release} gives the verification sources and reproduction instructions.
+
+\section{Extending the four-thirds branch}
+
+The \(8750R^{4/3}\) limb uses the same classifications.
+We have \(M^{31/315}<8750\) and \(8750<2^{14}\), so \(k\le142\).
+All two-cube rows in this range are therefore again covered by Chen
+and Siksek. For each distinct location of the output exponent, let
+\(u,v\) be the input exponents, \(L=\operatorname{lcm}(i,j,k)\), and
+\(d=3L-4(L/i+L/j+L/k)\). The new premise implies
+\[
+  M^d\le
+  \frac{8750^{3L}v^{4L/u}u^{4L/v}}
+       {(u+v)^{4L/u+4L/v}} .
+\]
+The right-hand side gives an exact cap in that orientation.
+
+The previously verified \(27/20\) row for a signature exhausts
+\emph{all} primitive triples in its height box, irrespective of
+their radical. Its cap \(B_{\rm old}\) is therefore a lower cutoff
+for the incremental search; for an absent row use \(B_{\rm old}=0\).
+A separate uniform-height replay, included in the companion, finds
+no primitive triple through the cutoff \(C_0\) given by
+\[C_0=7\,181\,761\,481\,074\,909\,451.\]
+
+The same classical exclusions leave 1,013 nonempty rows comprising
+\(66{,}246{,}597\) base pairs. In each new orientation we search only
+from \(\max(2^k,B_{\rm old}+1,C_0+1)\) through the new cap. The
+\((3,5,7)\) and \((3,4,11)\) boxes need no extension.
+
+The incremental audit generates 47 nonempty signed orientations.
+The general verifier covers 45 of them, including both
+\((4,4,7)\) orientations, by exact power-residue filters and
+integer Newton roots. These comprise \(38{,}720{,}975{,}906\)
+interval pairs before filtering, \(265{,}509{,}771\) after the first
+residue wheel, and 369 final exact root tests, with no primitive hit.
+A separate implementation with two different residue wheels also
+found no primitive hit; it used Gaussian factorization for the
+sum of fourth powers and elementary factorization for their
+difference.
+
+For the other two orientations, a fourth power is \(Y^5\pm Z^5\).
+With \(H=Y\pm Z>0\), the complementary quotient is coprime to \(H\)
+away from 5, and has valuation exactly one at 5 if \(5\mid H\), by
+the lifting-the-exponent lemma. Thus \(H\) is a fourth power or
+125 times a fourth power. Enumerating this linear factor reduces the
+two searches to \(2{,}428{,}692\) and \(11{,}375{,}903\) pairs. The
+independent verifier finds no primitive hit in either orientation.
+The companion includes the old and new verifiers and their exact
+inputs.
+
+
+\section{An additional term of exponent \(105/71\)}
+Set \(\alpha=27/20,\ \beta=105/71\) and
+\[
+ D=\left(\frac{12^{36}}{7^{21}5^{15}}\right)^{1/71}.
+\]
+Suppose \(c\le D R^\beta\). The first term of the earlier envelope
+forces \(R^{\beta-\alpha}>3300/D>2200\). Since \(\beta-\alpha=183/1420\)
+and \(2^{80\cdot183/1420}<2200\), it follows that \(R>2^{80}\), and then
+\(c>3300R^\alpha>2^{119}\).
+
+Except for \((3,4,11)\) and \((3,5,7)\), the surviving reciprocal sums
+are at most \(67/100\). Indeed the two-cube case has \(k>10^9\);
+the least remaining third marks in \((3,4,k),(3,5,k),(4,4,k)\)
+are respectively \(13,11,7\) after the two named exceptions.
+The remaining rows are bounded by
+\(\max(1/3+2/7,1/4+2/5,3/5)\).
+Consequently \(c^{13/1420}\le c^{1-\beta S}\le D\), contradicting
+\(c>2^{119}\) and \(D<3/2\).
+For \((3,4,11)\), the input factor \(m(4,11)<5/6\) gives
+\(c^{9/3124}\le Dm(4,11)^\beta<5/4\), again impossible
+because \(2^{119\cdot9/3124}>5/4\).
+On \((3,5,7)\) one has \(S=1/\beta,\ D=m(5,7)^{-\beta}\).
+Equality would force the fifth and seventh powers to be inputs in
+the ratio \(7:5\); coprimality would make those inputs \(7,5\),
+which are not the required powers. Thus the bound is strict.
+The new term dominates both previous terms for \(R\ge2^{87}\);
+at \(2^{87}\) compare after clearing rational exponents and use
+the strict exponent inequalities thereafter. The proof of this
+extension adds no census or classification input.
+
+\section{A larger criterion with additional computational inputs}
+\begin{corollary}[Using R\'o\.za\'nski's census and the inputs listed below]
+If all positive coprime sums satisfy \(c\le 13418R^{3/2}\), then Beal's
+conjecture holds.
+\end{corollary}
+This is a distinct conditional implication. In particular we use
+R\'o\.za\'nski's finite search \cite[Sections~2.2--2.3]{Rozanski},
+not his theorem conditional on Baker's inequality.
+
+For candidates without two cubes use the signed exclusions of
+\((3,5,7)\) by Chocian \cite{Chocian}, \((3,4,11),(3,4,17),(3,4,19)\)
+by Jaswal \cite[Theorem~A]{Jaswal}, and \((3,4,13)\) by the square
+specialization in \cite[Section~6.229 of the detailed proof]{YounsoDetailed}.
+The last uses the stated finite S-unit computations; it does not
+invoke the full GRH-dependent classification at exponent 13.
+The repeated odd-power marks paired with 3 or 4 use the signed
+\((p,p,3)\) and \((p,p,2)\) theorems as summarized in
+\cite[Section~2.2]{Rozanski}.
+
+The table lists height lower bounds \(c>2^h\), a reciprocal-sum
+bound \(S\) specified by the displayed exponents, and whether to use
+the input factor \(m(j,k)\) or simply \(1\).
+\[
+\begin{array}{c|c|c|c}
+\text{marks}&h&\text{marks giving }S&\text{input factor}\\\hline
+(3,4,23)&225&(3,4,23)&m(4,23)\\
+(3,4,k),\ k\ge29&188&(3,4,29)&1\\
+(3,5,11)&210&(3,5,11)&m(5,11)\\
+(3,5,13)&158&(3,5,13)&m(5,13)\\
+(3,5,17)&120&(3,5,17)&m(5,17)\\
+(4,5,7)&120&(4,5,7)&m(5,7)\\
+\text{all other cases}&114&(3,5,19)&1
+\end{array}
+\]
+For the first line a candidate of height at most \(2^{225}\) has
+\(|z|\le1024\) in \(u^4+v^3=z^{23}\), with the signs chosen so the
+fourth-power term is positive. The supplement computes the local
+trace possibilities for the same comparator and twist in the
+Frey comparison of Freitas, Naskr\k{e}cki and Stoll \cite{FNS}.
+It groups nonzero residues into twelfth-power cosets using
+\((u,v)\mapsto(t^3u,t^4v)\) and also includes the two axes.
+For a prime at which the multiplicative trace could match, it
+does not impose a good-reduction test. The complete bounded check
+has no remaining candidate after the conditions at 2 and 3, apart
+from the separately excluded signed sixth-power class (including
+\(|z|=1\)). That exclusion follows by mapping to
+\(y^2=x^3\pm1\), as in \cite[Section~6.208]{YounsoDetailed}.
+For the next three lines, the larger height windows actually
+exhausted in \cite[Sections~6.210, 6.228--6.230 and 6.212, respectively]{YounsoDetailed}
+suffice; the use here is of those finite certificates, not of any
+abc hypothesis used elsewhere to \emph{reach} those windows.
+The final three lines use R\'o\.za\'nski's census through \(2^{120}\).
+Its full search is an external input. We independently replayed the
+entire decisive \((3,5,17)\) window through \(2^{120}\), including all
+orientations, and the \((3,5,19)\) window through \(2^{114}\).
+Both returned zero primitive nonunit hits; this is not a replay of
+the entire census. For the residual reciprocal-sum bound,
+a row starting at 3 has marks at least \((3,5,19)\), \((3,7,11)\) or
+\((3,11,11)\); a row starting at 4 has marks at least \((4,5,11)\)
+or \((4,7,7)\); and one starting at 5 or above has sum at most
+\(2/5+1/7\) after the diagonal. Each has sum at most that of \((3,5,19)\).
+
+On every table row, exact integer-power comparisons give
+\[
+  2^{h(1-\tfrac32 S)} m^{-3/2}\ge 13418.
+\]
+Combined with the strict height cutoff this yields \(c>13418R^{3/2}\).
+The comparison and the bounded trace sieve are replayed in the supplement.
+
+For two cubes, Chen--Siksek leave only \(p>10^9\).
+In their primitive normalization \(a+b=U^p/3\), \(a^2-ab+b^2=3V^p\),
+where \(3\mid U\), \(V\ge2\) and \((U,V)=1\).
+With \(L=a-b,\ T=(a+b)/3\) the auxiliary triple
+\(L^2+3T^2=4V^p\) is positive and primitive: \(L,T\) are odd and
+coprime, \(3\nmid L\), and coprimality with the sum follows.
+Its radical is at most \(6|LUV|<24V^{p/2+3/2}\), using
+\(|L|\le 2V^{p/2}\) and \(|U|^{2p}\le108V^p\).
+Applying the universal premise to this auxiliary triple gives
+\(V^{(p-9)/4}<13418\cdot24^{3/2}/4<2^{20}\), which is incompatible
+with \(V\ge2,\ p>10^9\). The auxiliary step is why this corollary
+states its premise for all coprime positive sums.
+
+
+\paragraph{Comparison and disclosure.}
+Project direction and correspondence: Akram Younso.
+\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}.
+The updated envelope dominates both our prior \(3300R^{27/20}\)
+bound and Yao's \(3300R^{9/7}\) bound on the same domain. The two original
+terms cross at \(R=(8750/3300)^{60}\). The larger prefactor therefore
+improves the sufficient bound at smaller radicals, while \(27/20\)
+remains stronger than the four-thirds term at larger radicals.
+The statement is a conditional implication, not a proof
+of that envelope, of ordinary \(abc\) implying Beal, or of unconditional Beal.
+AI systems performed most of the drafting, research assistance and
+computational implementation; they are not listed as authors. AI research assistants developed the endpoint transfer and the
+three-halves criterion. The two original terms use distinct exact
+implementations. The exact numerical comparisons and the bounded trace
+sieve for the new corollary were replayed; its cited census was not independently rerun. The checks are not independent
+human refereeing or Lean formalization.
+The manuscript and original supplements are licensed
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{thebibliography}{99}
+\bibitem{BCDT} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+On the modularity of elliptic curves over \(\mathbf Q\): wild 3-adic exercises,
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+\bibitem{Cohen} H. Cohen, \emph{Number Theory, Vol. II: Analytic and Modern
+Tools}, Graduate Texts in Mathematics 240, Springer, 2007,
+Proposition~14.6.6 (p.~484).
+\bibitem{Bruin} N. Bruin, Chabauty methods using elliptic curves, J. Reine
+Angew. Math. \textbf{562} (2003), 27--49.
+\bibitem{CS} I. Chen and S. Siksek, Perfect powers expressible as sums of
+two cubes, J. Algebra \textbf{322} (2009), 638--656.
+\bibitem{Mihailescu} P. Mih\u{a}ilescu, Primary cyclotomic units and a proof
+of Catalan's conjecture, J. Reine Angew. Math. \textbf{572} (2004), 167--195.
+\bibitem{Poonen} B. Poonen, Some Diophantine equations of the form
+\(x^n+y^n=z^m\), Acta Arith. \textbf{86} (1998), 193--205.
+\bibitem{PSS} B. Poonen, E. F. Schaefer and M. Stoll, Twists of \(X(7)\)
+and primitive solutions to \(x^2+y^3=z^7\), Duke Math. J. \textbf{137}
+(2007), 103--158.
+\bibitem{SS} S. Siksek and M. Stoll, Partial descent on hyperelliptic curves
+and the generalized Fermat equation \(x^3+y^4+z^5=0\),
+Bull. Lond. Math. Soc. \textbf{44} (2012), 151--166.
+\bibitem{Yao} Y. Yao, A conditional proof of Beal's conjecture, with
+geometric and arithmetic reductions, \href{https://hexagonmath.org/2612.00786v1}{Hexagon 2612.00786v1}, 2026.
+\bibitem{Younso} A. Younso, Beal's conjecture follows from Baker's explicit
+abc conjecture, \href{https://hexagonmath.org/2612.00605v2}{Hexagon 2612.00605v2}, 2026.
+
+\bibitem{Chocian} Chocian, signed generalized Fermat classification
+for \((3,5,7)\), \href{https://arxiv.org/abs/2609.26996}{arXiv:2609.26996}.
+\bibitem{FNS} N. Freitas, B. Naskr\k{e}cki and M. Stoll,
+The generalized Fermat equation with exponents \(2,3,n\), 
+\href{https://mathe2.uni-bayreuth.de/stoll/papers/genfermat-final.pdf}{author copy}.
+\bibitem{Jaswal} M. Jaswal, The generalized Fermat equation with exponents \(2,3,n\),
+\href{https://doi.org/10.5281/zenodo.23088578}{archived manuscript}.
+\bibitem{Rozanski} P. T. R\'o\.za\'nski, A proof of the Beal conjecture under Baker's explicit \(abc\) inequality,
+\href{https://hexagonmath.org/2612.00637v1}{Hexagon 2612.00637v1}, 
+\href{https://github.com/develancer/beal-baker-supplement/blob/eee8d355982199c5beea923d13b667d1a64f927f/reduction/README.md}{pinned computational supplement}.
+\bibitem{YounsoDetailed} A. Younso, Detailed proofs and computational certificates,
+\href{https://github.com/Aky-lab/beal-from-baker-abc/blob/numerical-envelope-27-20-v1.0.0/proof/detailed-proof.md}{immutable \(27/20\) release}.
+
+\end{thebibliography}
+\end{document}
