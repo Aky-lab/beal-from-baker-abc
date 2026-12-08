@@ -71,7 +71,7 @@
 
 \title{Beal's conjecture follows from Baker's explicit abc conjecture}
 \author{Akram Younso}
-\date{7 December 2026 (revised)}
+\date{8 December 2026 (corrected)}
 
 \begin{document}
 \maketitle
@@ -83,7 +83,7 @@ preprints and their stated finite computations. The last signature is
 restrictions reduce it to two finite congruence problems, both exhausted
 with zero survivors in two implementations. The proof does not assume
 GRH. Ordinary abc alone and unconditional Beal are not asserted.
- We also prove an independent implication from the single numerical inequality \(C\le 1024\operatorname{rad}(ABC)^{5/4}\), using classical classifications and two exact exhaustive replays.
+ We also give an independent implication from \(C\le 1024\operatorname{rad}(ABC)^{5/4}\) on coprime sums of three cubefull integers, using classical classifications and two exact exhaustive replays. The inequality on all coprime sums is known false and is not assumed.
 \end{abstract}
 
 \section{Statement and proof
@@ -275,7 +275,13 @@ Together with the preceding cases it proves the stated implication.
 
 \section{An alternative using one numerical abc constant}\label{one-abc-constant}
 
-\textbf{Theorem.} Suppose every positive coprime sum \(U+V=X\) satisfies \(X\leq 1024\,\operatorname{rad}(UVX)^{5/4}\). Then Beal's conjecture holds. It is enough to assume the bound on triples in which all three terms are nontrivial powers with exponents at least three. This is a separate numerical hypothesis, not a consequence of ordinary abc with an unspecified constant and not a claimed consequence of Baker's inequality.
+\textbf{Theorem.} Suppose \(X\leq 1024\,\operatorname{rad}(UVX)^{5/4}\) for each positive pairwise coprime sum \(U+V=X\) in which all three terms are cubefull: every prime dividing a term has valuation at least three. Then Beal's conjecture holds.
+
+The bound on all coprime sums is false. Browkin's published table (\href{https://doi.org/10.7169/facm/1229696557}{p.~104, entry~3}) records
+\[
+  19\cdot1307+7\cdot29^2\cdot31^8=2^8\cdot3^{22}\cdot5^4 .
+\]
+For this triple \(X^4>1024^4\operatorname{rad}(UVX)^5\). The first term is squarefree, so the example does not address the cubefull hypothesis. That restricted bound is not asserted to follow from ordinary abc or from Baker's inequality. This correction does not change the original Baker-to-Beal argument.
 
 \textit{Proof.} Sort the normalized exponents as \(a\le b\le c\), and write \(S=1/a+1/b+1/c\). As above the bases are at least two. Thus \(2^c\le X\) and \(\operatorname{rad}(UVX)\le X^S\). If the two smaller exponents are both three and \(c\ge11\), the hypothesis gives \(c/6-5/4\le10\), so \(c\le67\). All these two-cube signatures, including smaller exponents, are excluded by the signed classification summarized in Bennett--Bruni--Freitas [8, Theorem 1.1].
 
