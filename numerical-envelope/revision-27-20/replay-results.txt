@@ -1,0 +1,16 @@
+A 0 COMPLETE 110 rows; 6 filtered nonprimitive hits; 0 primitive hits
+A 1 COMPLETE 110 rows; 3 filtered nonprimitive hits; 0 primitive hits
+A 2 COMPLETE 110 rows; 5 filtered nonprimitive hits; 0 primitive hits
+A 3 COMPLETE 110 rows; 2 filtered nonprimitive hits; 0 primitive hits
+A 4 COMPLETE 110 rows; 2 filtered nonprimitive hits; 0 primitive hits
+A 5 COMPLETE 110 rows; 1 filtered nonprimitive hits; 0 primitive hits
+A 6 COMPLETE 110 rows; 17 filtered nonprimitive hits; 0 primitive hits
+A 7 COMPLETE 110 rows; 7 filtered nonprimitive hits; 0 primitive hits
+B 0 COMPLETE 110 rows; 10 filtered nonprimitive hits; 0 primitive hits
+B 1 COMPLETE 110 rows; 3 filtered nonprimitive hits; 0 primitive hits
+B 2 COMPLETE 110 rows; 6 filtered nonprimitive hits; 0 primitive hits
+B 3 COMPLETE 110 rows; 2 filtered nonprimitive hits; 0 primitive hits
+B 4 COMPLETE 110 rows; 2 filtered nonprimitive hits; 0 primitive hits
+B 5 COMPLETE 110 rows; 5 filtered nonprimitive hits; 0 primitive hits
+B 6 COMPLETE 110 rows; 30 filtered nonprimitive hits; 0 primitive hits
+B 7 COMPLETE 110 rows; 8 filtered nonprimitive hits; 0 primitive hits

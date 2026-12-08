@@ -1,3 +1,5 @@
+> **Revised manuscript:** [27/20 envelope and replay](revision-27-20/README.md). It corrects the citation for the signed `(3,4,4)` classification: Cohen, *Number Theory*, vol. II, Proposition 14.6.6. The four-thirds result is unchanged.
+
 # Beal’s conjecture from the numerical bound \(c\le3300\operatorname{rad}(abc)^{4/3}\)
 
 **Akram Younso · 8 December 2026**  
