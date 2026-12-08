@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+const primePowers = [[[19n,1n],[1307n,1n]],[[7n,1n],[29n,2n],[31n,8n]],[[2n,8n],[3n,22n],[5n,4n]]];
+const flat = primePowers.flat();
+assert.equal(new Set(flat.map(([p])=>p)).size,flat.length);
+for (const [p] of flat) for (let d=2n;d*d<=p;d++) assert.notEqual(p%d,0n);
+const [u,v,x]=primePowers.map(f=>f.reduce((m,[p,k])=>m*p**k,1n));
+const R=flat.reduce((m,[p])=>m*p,1n);
+assert.equal(u+v,x);
+assert.equal(R,4688222070n);
+assert.ok(x**4n>2048n**4n*R**5n);
+assert.ok(primePowers[0].some(([,k])=>k<3n));
+console.log("Published abc obstruction verified: the unrestricted 1024 and 2048 bounds fail.");
