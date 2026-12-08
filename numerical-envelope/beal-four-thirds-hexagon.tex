@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\setmainfont{DejaVu Serif}
+\setmathfont{DejaVu Math TeX Gyre}
+\fi
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\rad}{\operatorname{rad}}
+\title{Beal's conjecture from the numerical bound\\
+  \(c\leq 3300\rad(abc)^{4/3}\)}
+\author{Akram Younso}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Abstract.}
+We show that every primitive positive sum of three nontrivial powers with
+exponents at least three satisfies \(c>3300\rad(abc)^{4/3}\).
+Consequently the opposite numerical inequality, imposed on coprime
+\(a+b=c\), implies Beal's conjecture. This is a strictly weaker sufficient
+hypothesis than the \(3300\rad(abc)^{9/7}\) envelope treated by Yiran Yao.
+We use published signature classifications and an exact finite verification
+over 107 nonempty signature boxes. We do not prove the numerical
+\(abc\) inequality.
+
+
+\begin{theorem}
+If \(a+b=c\) is a positive, pairwise coprime triple and each term is a
+power of a base at least two with exponent at least three, then
+\(c>3300\rad(abc)^{4/3}\).
+\end{theorem}
+The corresponding implication for Beal follows because two consecutive
+nontrivial perfect powers can only be \(8\) and \(9\), by
+Catalan--Mih\u{a}ilescu \cite{Mihailescu}, and \(9\) is not a power with
+exponent at least three. Two unit inputs cannot have the required sum.
+
+\paragraph{Classical inputs.}
+The numerical envelope method and the conservative classical input list
+are those used by Yao \cite[Sections~1--2]{Yao}; compare the earlier
+numerical implication \cite{Younso}. We do not use Yao's main theorem or
+computations. Reduce exponents to \(4\) or an odd prime dividing them and
+sort them as \(i\le j\le k\). Fermat's Last Theorem handles diagonal
+signatures. The signed two-cube theorem of Chen and Siksek
+\cite[Theorem~2]{CS} handles \((3,3,k)\) with \(3\le k\le 10^9\).
+We also remove \((3,4,4)\), using the classical equations summarized in
+\cite[Section~5]{BS}; \((3,4,5)\) by Siksek and Stoll
+\cite{SS}; and \((3,4,7)\) by Poonen, Schaefer and Stoll
+\cite{PSS}, whose nonzero square-term bases \(3,71,2213459,15312283,21063928\)
+are not squares. We use Poonen \cite{Poonen} with modularity
+\cite{BCDT} for \((3,5,5)\), and Bruin \cite[Theorems~1.1--1.2]{Bruin}
+for \((4,4,5)\): in his signed \((2,4,5)\) lists the only relevant
+nonzero square-term bases in absolute value are \(7,122\), neither a square.
+The cited odd powers absorb the sign changes needed in the indicated
+classifications.
+
+\paragraph{Uniform cutoffs.}
+Put \(M=c\) and \(R=\rad(abc)\). The preceding classifications give
+\(1/i+1/j+1/k\le 71/105\): for \((3,3,k)\) the possible violation
+requires \(k<105\), and otherwise it can only come from the already
+excluded rows with the two smallest exponents \((3,4),(3,5),(4,4)\).
+Since \(R<M^{1/i+1/j+1/k}\), the contrary hypothesis implies
+\(M^{31/315}<3300\). Using \(3300^{25}<10^{88}\) gives \(M<10^{36}\),
+hence \(k\le119\). Now all remaining two-cube signatures fall within the
+published exclusion. There are \(4896\) sorted signatures after the
+exclusions.
+
+If \(u,v\) are the two input exponents, the factor
+\((a/M)^{1/u}(b/M)^{1/v}\) in the upper bound on \(R/M^{1/i+1/j+1/k}\)
+is at most
+\(\bigl(v/(u+v)\bigr)^{1/u}\bigl(u/(u+v)\bigr)^{1/v}\).
+This maximum is increasing in each exponent (pointwise monotonicity
+before taking the maximum), so the upper bound with \((u,v)=(j,k)\)
+works for each orientation. For \(L=\operatorname{lcm}(i,j,k)\),
+the contrary hypothesis now implies
+\[
+ M^{3L-4(L/i+L/j+L/k)}
+ \leq \frac{3300^{3L} k^{4L/j}j^{4L/k}}
+             {(j+k)^{4L/j+4L/k}}.
+\]
+We take the exact integer root after flooring the right-hand side.
+The \(107\) nonempty boxes contain \(931\,621\,291\,774\) base pairs
+before sieving.
+
+\paragraph{Exact terminal.}
+For each row of cutoff \(B\), enumerate \(2\le y\le\lfloor B^{1/j}\rfloor\)
+and \(2\le z\le\lfloor B^{1/k}\rfloor\). For \(j=k\) retain only \(y<z\).
+Test the sum (when it is at most \(B\)) and absolute difference of
+\(y^j,z^k\) for being an exact \(i\)-th power of a base at least two.
+The signed difference covers the other two orientations. A hit is
+primitive exactly when \(\gcd(y,z)=1\). Complete power-residue and
+coprimality tables are necessary filters only. Two compiled builds
+with different residue wheels and exact-root procedures each
+completed six disjoint shards and found zero primitive hits in all
+\(107\) rows. They share the manifest generator and CRT code. The
+\href{https://github.com/Aky-lab/beal-from-baker-abc/releases/tag/numerical-envelope-4-3-v1.0.0}{versioned
+companion release} gives the verification sources and reproduction instructions.
+
+\paragraph{Comparison and disclosure.} Project direction and correspondence: Akram Younso (\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}).
+Our sufficient envelope is \(R^{1/21}\) times Yao's, and is strictly
+larger for \(R>1\). The statement is a conditional implication, not a proof
+of that envelope, of ordinary \(abc\) implying Beal, or of unconditional Beal.
+AI systems performed most of the drafting, research assistance and
+computational implementation; they are not listed as authors. The exact
+checks are not independent human refereeing or Lean formalization.
+The manuscript and original supplements are licensed
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\begin{thebibliography}{99}
+\bibitem{BCDT} C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+On the modularity of elliptic curves over \(\mathbf{Q}\): wild 3-adic exercises,
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+\bibitem{BS} M. Bennett and C. Skinner, Ternary Diophantine equations via
+Galois representations and modular forms, Canad. J. Math. \textbf{56}
+(2004), 23--54.
+\bibitem{Bruin} N. Bruin, Chabauty methods using elliptic curves, J. Reine
+Angew. Math. \textbf{562} (2003), 27--49.
+\bibitem{CS} I. Chen and S. Siksek, Perfect powers expressible as sums of
+two cubes, J. Algebra \textbf{322} (2009), 638--656.
+\bibitem{Mihailescu} P. Mih\u{a}ilescu, Primary cyclotomic units and a proof
+of Catalan's conjecture, J. Reine Angew. Math. \textbf{572} (2004), 167--195.
+\bibitem{Poonen} B. Poonen, Some Diophantine equations of the form
+\(x^n+y^n=z^m\), Acta Arith. \textbf{86} (1998), 193--205.
+\bibitem{PSS} B. Poonen, E. F. Schaefer and M. Stoll, Twists of \(X(7)\)
+and primitive solutions to \(x^2+y^3=z^7\), Duke Math. J. \textbf{137}
+(2007), 103--158.
+\bibitem{SS} S. Siksek and M. Stoll, Partial descent on hyperelliptic curves
+and the generalized Fermat equation \(x^3+y^4+z^5=0\),
+Bull. Lond. Math. Soc. \textbf{44} (2012), 151--166.
+\bibitem{Yao} Y. Yao, A conditional proof of Beal's conjecture, with
+geometric and arithmetic reductions, \href{https://hexagonmath.org/2612.00786v1}{Hexagon 2612.00786v1}, 2026.
+\bibitem{Younso} A. Younso, Beal's conjecture follows from Baker's explicit
+abc conjecture, \href{https://hexagonmath.org/2612.00605v2}{Hexagon 2612.00605v2}, 2026.
+\end{thebibliography}
+\end{document}
